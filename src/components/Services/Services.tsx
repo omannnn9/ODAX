@@ -1,39 +1,44 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import SpotlightCard from '../reactbits/SpotlightCard/SpotlightCard';
 import AnimatedContent from '../reactbits/AnimatedContent/AnimatedContent';
 import SectionHeader from '../ui/SectionHeader';
 import ContactLink from '../ui/ContactLink';
 import ArrowIcon from '../ui/ArrowIcon';
 import { useInViewOnce } from '../../hooks/useInViewOnce';
-import { SiteVisual, ModulesVisual, FlowVisual } from './ServiceVisuals';
+import { SiteVisual, FlowVisual, AiVisual } from './ServiceVisuals';
 import './Services.css';
 
+const ModulesVisual = lazy(() => import('./ServiceVisuals').then(module => ({ default: module.ModulesVisual })));
+
 const WEBSITE_INCLUDES = [
-  'New business websites',
-  'Redesigns of existing sites',
-  'Layouts designed for phones first',
+  'Business websites and landing pages',
+  'Redesigns of an outdated site',
+  'Designed for phones first',
   'Clear ways to enquire: WhatsApp, calls, forms',
   'Search-friendly foundations'
 ];
 
 const MORE_SERVICES = [
   {
-    id: 'web-applications',
-    title: 'Web Applications',
-    text: 'Custom web-based tools and applications designed around business requirements.',
-    Visual: ModulesVisual
+    id: 'automation',
+    title: 'Business Automation',
+    text: 'Workflow automation and digital process improvements that remove repeated manual work and reduce mistakes.',
+    detail: 'Workflow · Processes · Efficiency',
+    Visual: FlowVisual
   },
   {
-    id: 'automation',
-    title: 'Automation & AI',
-    text: 'Practical digital solutions that can simplify repetitive processes and improve workflows.',
-    Visual: FlowVisual
+    id: 'ai-solutions',
+    title: 'AI Solutions',
+    text: 'Practical AI applied to real business tasks: answering enquiries, drafting documents, sorting information and clearing routine work.',
+    detail: 'Assistants · Business tools · Workflows',
+    Visual: AiVisual
   }
 ];
 
 /**
- * Composition: Websites, the commercial priority, is the one lit panel on the page.
- * The other two services sit beneath it as an open editorial row divided by hairlines.
+ * Composition: Website Development, the commercial priority, is the one lit panel on the page.
+ * Business Automation and AI Solutions sit beneath it as an open editorial row. Custom tools and
+ * care appear as a quieter third line, since they support the three primary services.
  */
 const Services = () => {
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -47,10 +52,10 @@ const Services = () => {
           eyebrow="Services"
           title={
             <>
-              What we <span className="accent">build.</span>
+              What we <span className="accent">do.</span>
             </>
           }
-          lede="Websites come first. For most businesses, the website is where a customer decides whether to get in touch."
+          lede="Websites come first: for most businesses, the website is where a customer decides whether to get in touch."
         />
 
         <div ref={bodyRef} className={`services__body${inView ? ' is-in' : ''}`}>
@@ -59,7 +64,7 @@ const Services = () => {
           <AnimatedContent distance={40} duration={1.1}>
             <SpotlightCard
               className="feature"
-              spotlightColor="#A855F7"
+              spotlightColor="#129AB0"
               intensity={0.2}
               spotlightSize={420}
               borderGlow={0.9}
@@ -69,10 +74,10 @@ const Services = () => {
               <div className="feature__edge" aria-hidden="true" />
               <div className="feature__copy">
                 <p className="feature__tag">Our core service</p>
-                <h3 className="feature__title display">Websites</h3>
+                <h3 className="feature__title display">Website Development</h3>
                 <p className="feature__text">
-                  Professional websites and redesigns that help businesses communicate their services and make it easy
-                  for customers to get in touch.
+                  Professional websites that explain what your business does and make it easy for customers to get in
+                  touch.
                 </p>
                 <ul className="feature__list">
                   {WEBSITE_INCLUDES.map(item => (
@@ -91,15 +96,35 @@ const Services = () => {
           <div className="services__more">
             <p className="services__more-label">When you need more than a website</p>
             <div className="services__more-grid">
-              {MORE_SERVICES.map(({ id, title, text, Visual }) => (
+              {MORE_SERVICES.map(({ id, title, text, detail, Visual }) => (
                 <article key={id} id={id} className="service">
                   <div className="service__visual">
-                    <Visual />
+                    <Suspense fallback={null}>
+                      <Visual />
+                    </Suspense>
                   </div>
                   <h3 className="service__title display">{title}</h3>
                   <p className="service__text">{text}</p>
+                  <p className="service__detail">{detail}</p>
                 </article>
               ))}
+            </div>
+
+            <div className="services__support">
+              <div className="support">
+                <h3 className="support__title">Custom tools &amp; integrations</h3>
+                <p className="support__text">
+                  Smaller pieces built around the systems you already use: internal tools, dashboards and connections
+                  between the software that runs your business.
+                </p>
+              </div>
+              <div className="support">
+                <h3 className="support__title">Care &amp; management</h3>
+                <p className="support__text">
+                  Hosting, security updates, backups and small changes after launch, so the website keeps working as
+                  the business changes.
+                </p>
+              </div>
             </div>
           </div>
         </div>

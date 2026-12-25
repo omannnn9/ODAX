@@ -37,7 +37,7 @@ export const SiteVisual = () => (
   </div>
 );
 
-/** Modules of a web application; one is lit at a time. */
+/** Modules of a business application; one is lit at a time. */
 export const ModulesVisual = () => (
   <div className="visual visual--modules" aria-hidden="true">
     {Array.from({ length: 6 }, (_, index) => (
@@ -49,17 +49,32 @@ export const ModulesVisual = () => (
   </div>
 );
 
-/** A workflow: light travels from one step to the next. */
+/** A workflow with each step numbered in turn, light travelling from one to the next. */
 export const FlowVisual = () => (
   <div className="visual visual--flow" aria-hidden="true">
     <span className="flow__rail">
       <span className="flow__pulse" />
     </span>
-    {['In', 'Process', 'Done'].map(step => (
+    {['1', '2', '3', '4'].map(step => (
       <span key={step} className="flow__node">
         <span className="flow__dot" />
         <span className="flow__label">{step}</span>
       </span>
     ))}
+  </div>
+);
+
+/** An AI assistant working through a request: the reply fills while the answer is scanned. */
+export const AiVisual = () => (
+  <div className="visual visual--ai" aria-hidden="true">
+    <div className="ai__prompt">
+      <span className="ai__caret" />
+    </div>
+    <div className="ai__reply">
+      <span className="ai__line ai__line--lead" />
+      <span className="ai__line" />
+      <span className="ai__line ai__line--short" />
+    </div>
+    <span className="ai__scan" />
   </div>
 );
