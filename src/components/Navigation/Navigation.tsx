@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { navLinks } from '../../config/site';
-import NovaLogo from '../brand/NovaLogo';
+import OdaxLogo from '../brand/OdaxLogo';
 import ContactLink from '../ui/ContactLink';
 import ArrowIcon from '../ui/ArrowIcon';
 import './Navigation.css';
@@ -34,7 +34,7 @@ const Navigation = () => {
       );
     };
 
-    // Every section is observed, so sections without a nav item (hero, Why Nova) clear the highlight.
+    // Every section is observed, so sections without a nav item (hero, why ODAX) clear the highlight.
     const visibility = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
@@ -113,8 +113,8 @@ const Navigation = () => {
       className={`nav${scrolled ? ' is-scrolled' : ''}${onLight && !open ? ' is-on-light' : ''}${open ? ' is-open' : ''}`}
     >
       <div className="nav__bar container">
-        <a href="#top" className="nav__brand" aria-label="Nova, back to top" onClick={close}>
-          <NovaLogo />
+        <a href="#top" className="nav__brand" aria-label="ODAX, back to top" onClick={close}>
+          <OdaxLogo className="nav__logo" />
         </a>
 
         <nav className="nav__links" aria-label="Primary">
@@ -130,8 +130,8 @@ const Navigation = () => {
         </nav>
 
         <div className="nav__actions">
-          <ContactLink intent="general" fallbackHref="#contact" className="btn btn--light btn--sm nav__cta">
-            Let’s talk
+          <ContactLink intent="general" fallbackHref="#contact" className="btn btn--primary btn--sm nav__cta">
+            Talk to us
           </ContactLink>
           <button
             ref={toggleRef}
@@ -173,10 +173,10 @@ const Navigation = () => {
         </nav>
         <div className="nav__panel-footer" style={{ '--i': navLinks.length } as React.CSSProperties}>
           <ContactLink intent="general" fallbackHref="#contact" className="btn btn--primary btn--lg">
-            Let’s Build Something
+            Talk to us
             <ArrowIcon />
           </ContactLink>
-          <p className="nav__panel-note">Websites, web apps &amp; automation — from Mauritius.</p>
+          <p className="nav__panel-note">Websites, automation and AI — from Mauritius.</p>
         </div>
       </div>
     </header>

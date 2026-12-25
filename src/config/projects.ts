@@ -2,6 +2,8 @@
  * Projects shown in the Work section, in display order.
  *
  * Only publish what can be backed up: the project's own code, Git history or the client's permission.
+ * The website guidelines say to keep this list to real projects and to hide the section when there
+ * are none, which the Work component already does.
  *
  * To add a project: put its logo in src/assets/projects/ (square, at least 144 px, WebP), import it
  * here and add an entry. No layout changes are needed.

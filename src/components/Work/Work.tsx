@@ -25,7 +25,7 @@ const Work = () => {
           <div className="work__intro">
             <p className="eyebrow">Work</p>
             <h2 id="work-title" className="work__title display">
-              Live <span className="accent">projects.</span>
+              Delivered <span className="accent">projects.</span>
             </h2>
           </div>
 

@@ -22,7 +22,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-3);
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-tertiary);
 }
@@ -34,7 +33,7 @@
 }
 
 .approach__arrow {
-  color: var(--nova-electric);
+  color: var(--odax-teal);
 }
 
 /* ---------- Timeline ---------- */
@@ -70,7 +69,7 @@
   width: 3px;
   height: 3.5rem;
   border-radius: 3px;
-  background: linear-gradient(180deg, transparent, var(--nova-glow));
+  background: linear-gradient(180deg, transparent, var(--odax-teal));
   transform: translateX(-50%);
 }
 
@@ -94,7 +93,7 @@
   height: 0.9rem;
   border-radius: 50%;
   border: 1px solid var(--border-strong);
-  background: var(--nova-black);
+  background: var(--odax-navy);
   transform: translate(-50%, -50%);
   transition:
     background-color var(--dur-slow) var(--ease-out),
@@ -107,7 +106,7 @@
   font-size: clamp(3.25rem, 2rem + 4.5vw, 6.5rem);
   line-height: 0.82;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(248 250 252 / 0.22);
+  -webkit-text-stroke: 1px rgb(244 247 250 / 0.24);
   transition: -webkit-text-stroke-color var(--dur-slow) var(--ease-out);
 }
 
@@ -117,7 +116,7 @@
 
 .step__title {
   font-size: var(--text-xl);
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .step__text {
@@ -131,18 +130,17 @@
 
 .step__detail {
   margin-top: var(--space-5);
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-tertiary);
   transition: color var(--dur-slow) var(--ease-out);
 }
 
-/* Active stage: the node lights and the numeral fills with the lit gradient. */
+/* Active stage: the node lights teal and the numeral fills with the lit gradient. */
 .step.is-active .step__node {
-  border-color: var(--nova-glow);
-  background: var(--nova-electric);
+  border-color: var(--odax-teal);
+  background: var(--odax-teal);
   transform: translate(-50%, -50%) scale(1.15);
 }
 
@@ -154,7 +152,7 @@
 }
 
 .step.is-active .step__detail {
-  color: var(--nova-glow);
+  color: var(--odax-teal);
 }
 
 /* ---------- Responsive ---------- */
