@@ -27,7 +27,7 @@
   width: min(60rem, 120vw);
   height: 70%;
   transform: translateX(-50%);
-  background: radial-gradient(50% 50% at 50% 50%, rgb(124 58 237 / 0.35), transparent 70%);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(18 154 176 / 0.32), transparent 70%);
 }
 
 .cta__inner {
@@ -42,8 +42,8 @@
 
 .cta__title {
   margin-top: var(--space-6);
-  font-size: clamp(3rem, 0.8rem + 9.4vw, 10.5rem);
-  line-height: 0.92;
+  font-size: clamp(2.75rem, 0.9rem + 7.4vw, 7.5rem);
+  line-height: 1;
 }
 
 .cta__title > span {
@@ -55,7 +55,7 @@
 }
 
 .cta__title-lit {
-  color: var(--nova-glow);
+  color: var(--odax-gold);
 }
 
 .cta__body {
@@ -78,9 +78,9 @@
 }
 
 .cta__button {
-  --btn-h: 4.25rem;
-  padding: 0 2.5rem;
-  font-size: 1.125rem;
+  --btn-h: 3.75rem;
+  padding: 0 2.25rem;
+  font-size: 1.0625rem;
 }
 
 .cta__note {
@@ -114,25 +114,23 @@
 .cta__channel-icon {
   width: 1.5rem;
   height: 1.5rem;
-  color: var(--nova-white);
+  color: var(--odax-white);
 }
 
 .cta__channel-label {
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-tertiary);
 }
 
 .cta__number {
   font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
   font-size: var(--text-lg);
   font-weight: 600;
   letter-spacing: var(--display-tracking);
-  color: var(--nova-white);
+  color: var(--odax-white);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -142,11 +140,10 @@
   min-height: 2.75rem;
   padding: 0 var(--space-4);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
+  border-radius: var(--radius-sm);
   font-size: var(--text-xs);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-secondary);
   transition:
@@ -156,69 +153,152 @@
 
 .cta__copy:hover,
 .cta__copy:focus-visible {
-  border-color: var(--nova-electric);
-  color: var(--nova-white);
+  border-color: var(--odax-teal);
+  color: var(--odax-white);
 }
 
-.cta__hints {
+/* ---------- The form ---------- */
+
+.cta__or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(100%, 44rem);
   margin-top: var(--space-7);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border);
-}
-
-.cta__hints-title {
-  font-family: var(--font-mono);
+  margin-bottom: var(--space-7);
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-tertiary);
 }
 
-.cta__hints ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-3);
+.cta__or::before,
+.cta__or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.cta-form {
+  width: min(100%, 44rem);
+  text-align: left;
+}
+
+.cta-form__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  text-align: center;
+}
+
+.cta-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.field--wide {
+  margin-top: var(--space-5);
+}
+
+.field__label {
   font-size: var(--text-sm);
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
-.cta__hints li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-/* The brand's 12.4° stroke as the list marker. */
-.cta__hints li::before {
-  content: '';
-  width: 2px;
-  height: 0.8em;
-  background: var(--nova-electric);
-  transform: skewX(12.4deg);
-}
-
-.cta__dev-note {
-  margin-top: var(--space-4);
-  padding: var(--space-2) var(--space-4);
-  border: 1px dashed rgb(192 132 252 / 0.5);
+.field__input {
+  width: 100%;
+  min-height: 44px; /* 44 px fields, per the website guidelines */
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--nova-glow);
+  background: var(--surface-2);
+  color: var(--odax-white);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-@media (max-width: 767.98px) {
-  .cta__hints ul {
-    display: grid;
-    grid-template-columns: max-content;
-    justify-content: center;
-    text-align: left;
+.field__input:hover {
+  border-color: rgb(244 247 250 / 0.32);
+}
+
+/* 2 px deep-teal focus ring, as specified */
+.field__input:focus-visible {
+  outline: 2px solid var(--odax-deep-teal);
+  outline-offset: 1px;
+  border-color: var(--odax-teal);
+}
+
+.field__input[aria-invalid='true'] {
+  border-color: #f2b8b5;
+}
+
+.field__input--select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%),
+    linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.1rem) calc(50% + 2px),
+    calc(100% - 0.75rem) calc(50% + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+
+.field__input--area {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.field__error {
+  font-size: var(--text-sm);
+  color: #f2b8b5; /* errors written in words, in the one warm tone the navy ground allows */
+}
+
+.cta-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.cta-form__status {
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.cta-form__status[data-tone='ok'] {
+  color: var(--odax-teal);
+}
+
+.cta-form__status[data-tone='error'] {
+  color: #f2b8b5;
+}
+
+@media (max-width: 639.98px) {
+  .cta-form__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cta__magnet,
-  .cta__magnet .cta__button {
+  .cta__magnet .cta__button,
+  .cta-form__actions .btn {
     width: 100%;
   }
 }
