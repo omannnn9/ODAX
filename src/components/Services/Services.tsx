@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react';
+import { Suspense, useRef } from 'react';
 import SpotlightCard from '../reactbits/SpotlightCard/SpotlightCard';
 import AnimatedContent from '../reactbits/AnimatedContent/AnimatedContent';
 import SectionHeader from '../ui/SectionHeader';
@@ -7,8 +7,6 @@ import ArrowIcon from '../ui/ArrowIcon';
 import { useInViewOnce } from '../../hooks/useInViewOnce';
 import { SiteVisual, FlowVisual, AiVisual } from './ServiceVisuals';
 import './Services.css';
-
-const ModulesVisual = lazy(() => import('./ServiceVisuals').then(module => ({ default: module.ModulesVisual })));
 
 const WEBSITE_INCLUDES = [
   'Business websites and landing pages',
