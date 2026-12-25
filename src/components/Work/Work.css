@@ -1,0 +1,142 @@
+/* A short band, not a full chapter: the projects list sits beside its label. */
+.work {
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+
+.work__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: var(--space-6) var(--space-8);
+}
+
+.work__title {
+  margin-top: var(--space-4);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.work__list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.work__list > li {
+  border-bottom: 1px solid var(--border);
+}
+
+.work__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+}
+
+/* The client's mark in a circle, on the ground it uses in its own brand (white for Flying Dodo,
+   the card's dark teal for KG). */
+.work__logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--nova-white);
+  object-fit: cover;
+}
+
+.work__text {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.work__name {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: var(--display-tracking);
+  line-height: 1.15;
+  color: var(--nova-white);
+}
+
+.work__summary {
+  max-width: 36rem;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.work__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.work__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--nova-white);
+}
+
+/* A plain state marker, not a light: it never pulses or glows. */
+.work__status::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--nova-glow);
+}
+
+.work__status--in-development::before,
+.work__status--private::before {
+  background: transparent;
+  border: 1px solid var(--nova-glow);
+}
+
+.work__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: var(--nova-white);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+a.work__item:hover .work__link,
+a.work__item:focus-visible .work__link {
+  color: var(--nova-glow);
+}
+
+a.work__item:hover .work__arrow,
+a.work__item:focus-visible .work__arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 899.98px) {
+  .work__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .work__item {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .work__logo {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .work__link {
+    grid-column: 2;
+  }
+}

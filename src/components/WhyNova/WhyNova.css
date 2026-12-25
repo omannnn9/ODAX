@@ -1,0 +1,151 @@
+/* Light ground, from the brand pack's light mode: black type, Nova Purple accents. */
+.why {
+  position: relative;
+  margin-inline: clamp(0.5rem, 0.2rem + 1.2vw, 1.25rem);
+  padding-block: var(--section-y);
+  border-radius: clamp(1.5rem, 1rem + 2vw, 3rem);
+  background: var(--nova-white);
+  color: var(--ink);
+}
+
+.why ::selection {
+  background: var(--purple-wash);
+  color: var(--ink);
+}
+
+.why :focus-visible {
+  outline-color: var(--nova-purple);
+}
+
+.why__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nova-purple);
+}
+
+.why__mark {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ScrollReveal renders the h2 */
+.why__statement.scroll-reveal {
+  margin: var(--space-6) 0 0;
+  max-width: 76rem;
+}
+
+.why__statement-text.scroll-reveal-text {
+  font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5.5rem);
+  line-height: 1.04;
+  font-weight: 600;
+}
+
+.why__intro {
+  margin-top: var(--space-7);
+  margin-left: auto;
+  max-width: 34rem;
+  font-size: var(--text-md);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* ---------- Principles: an editorial list, not cards ---------- */
+
+.why__principles {
+  margin-top: clamp(4rem, 3rem + 5vw, 8rem);
+  border-top: 1px solid var(--ink);
+}
+
+.principle {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-5);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--ink-border);
+}
+
+.principle::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--nova-purple);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.principle:hover::before {
+  transform: scaleX(1);
+}
+
+.principle__title {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: var(--text-lg);
+  line-height: 1.15;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* The brand's lit 12.4° stroke marks each principle. */
+.principle__title::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 0.2em;
+  width: 4px;
+  height: 0.8em;
+  background: var(--nova-purple);
+  transform: skewX(12.4deg);
+}
+
+.principle:hover .principle__title {
+  transform: translateX(0.35rem);
+}
+
+.principle__text {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+.why__signoff {
+  margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  letter-spacing: var(--display-tracking);
+  font-size: var(--text-xl);
+  line-height: 1.05;
+}
+
+.why__signoff-accent {
+  color: var(--nova-purple);
+}
+
+@media (max-width: 767.98px) {
+  .principle {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .principle__text {
+    padding-left: 1.4rem;
+  }
+
+  .why__intro {
+    margin-left: 0;
+  }
+}

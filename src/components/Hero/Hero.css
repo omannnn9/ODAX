@@ -1,0 +1,322 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(94svh, 62rem);
+  padding-top: calc(var(--nav-height) + var(--space-7));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- Atmosphere ---------- */
+
+.hero__atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  mask-image: radial-gradient(48% 70% at 74% 92%, #000 10%, transparent 80%);
+  -webkit-mask-image: radial-gradient(48% 70% at 74% 92%, #000 10%, transparent 80%);
+  animation: hero-fade-in 2.4s var(--ease-out) both;
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Stage: everything rests on the horizon ---------- */
+
+.hero__stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-7);
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+  padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+  line-height: 0.95;
+}
+
+.hero__line {
+  display: block;
+}
+
+/* Lines are composed, not wrapped: on wider screens a line may extend over the mark's empty upper column. */
+@media (min-width: 768px) {
+  .hero__line > .split-parent {
+    white-space: nowrap !important; /* SplitText sets white-space inline */
+  }
+}
+
+/* SplitText renders an inline-block; keep each line on its own row. */
+.hero__line > .split-parent {
+  display: block !important;
+}
+
+.hero__line--lit {
+  color: var(--nova-glow);
+}
+
+.hero__support {
+  margin-top: var(--space-6);
+}
+
+.hero__lede {
+  max-width: 30rem;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5) var(--space-7);
+  margin-top: var(--space-6);
+}
+
+.hero__contact-note {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+.hero__contact-number {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hero__secondary {
+  min-height: 44px;
+}
+
+/* ---------- The mark ---------- */
+
+.hero-mark {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 31rem);
+  perspective: 1400px;
+}
+
+/* The light source: pooled at the mark's base, rising from the horizon (Nova Purple, 55%). */
+.hero-mark::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: -1;
+  width: 280%;
+  height: 120%;
+  transform: translateX(-50%);
+  /* Centred on the horizon and only above it: the line is where light meets the ground. */
+  background: radial-gradient(
+    50% 100% at 50% 100%,
+    rgb(124 58 237 / 0.55),
+    rgb(124 58 237 / 0.16) 48%,
+    transparent 78%
+  );
+  pointer-events: none;
+  animation: hero-fade-in 2.6s var(--ease-out) both;
+}
+
+/* Clips only below the horizon, so the stems can rise out of it while the glow spreads above. */
+.hero-mark__frame {
+  clip-path: inset(-60% -60% 0 -60%);
+}
+
+.hero-mark__body {
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.hero-mark__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Annotations below the horizon, centred under each part (viewBox x: -24 → 124). */
+.hero-mark__labels {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 3.5rem;
+}
+
+.hero-mark__label {
+  position: absolute;
+  top: 1.15rem;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  animation: hero-fade-in 0.8s var(--ease-out) both;
+}
+
+.hero-mark__label:nth-child(1) {
+  left: calc(35 / 148 * 100%);
+}
+
+.hero-mark__label:nth-child(2) {
+  left: 50%;
+  color: var(--nova-glow);
+}
+
+.hero-mark__label:nth-child(3) {
+  left: calc(113 / 148 * 100%);
+}
+
+/* ---------- Ground strip ---------- */
+
+.hero__ground {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding-block: var(--space-4) var(--space-5);
+}
+
+.hero__horizon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(248 250 252 / 0.14) 20%,
+    var(--nova-glow) 74%,
+    rgb(248 250 252 / 0.14) 94%,
+    transparent
+  );
+  transform-origin: 74% 50%;
+  animation: hero-horizon 1.4s var(--ease-out) both;
+}
+
+@keyframes hero-horizon {
+  from {
+    transform: translateX(-50%) scaleX(0);
+  }
+}
+
+.hero__index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.hero__index a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 32px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* Each service is marked with the brand's 12.4° stroke. */
+.hero__index a::before {
+  content: '';
+  width: 2px;
+  height: 0.8em;
+  background: var(--nova-electric);
+  transform: skewX(12.4deg);
+}
+
+.hero__index a:hover {
+  color: var(--nova-white);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1023.98px) {
+  .hero__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 1023.98px) and (orientation: portrait) {
+  .hero {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + var(--space-6));
+  }
+
+  .hero__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .hero__copy {
+    padding-bottom: var(--space-7);
+  }
+
+  .hero__title {
+    font-size: clamp(2.35rem, 11.6vw, 4.25rem);
+  }
+
+  .hero__actions {
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .hero-mark {
+    width: min(62vw, 17rem);
+  }
+
+  .hero-mark::before {
+    width: 360%;
+  }
+
+  .hero__particles {
+    mask-image: radial-gradient(70% 45% at 75% 85%, #000 10%, transparent 80%);
+    -webkit-mask-image: radial-gradient(70% 45% at 75% 85%, #000 10%, transparent 80%);
+  }
+
+  .hero-mark__labels {
+    display: none;
+  }
+
+  .hero__index {
+    gap: var(--space-2) var(--space-5);
+  }
+}
+
+@media (max-width: 379.98px) {
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
