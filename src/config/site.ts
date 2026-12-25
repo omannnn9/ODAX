@@ -2,19 +2,21 @@
  * Site-wide content and contact configuration.
  *
  * The WhatsApp number is read from VITE_WHATSAPP_NUMBER, set in `.env` (committed, because the
- * number is published on the site) and overridable in `.env.local`.
+ * number is published on the site) and overridable in `.env.local`. The email address is the one
+ * printed on the ODAX business card.
  */
 
 export const site = {
-  name: 'Nova',
-  tagline: 'Building the future.',
-  location: 'Mauritius'
+  name: 'ODAX',
+  tagline: 'Optimize. Digitalize. Automate. Execute.',
+  location: 'Mauritius',
+  email: 'odax.mauritius@gmail.com'
 } as const;
 
 export const navLinks = [
-  { label: 'Work', href: '#work' },
   { label: 'Services', href: '#services' },
-  { label: 'Our approach', href: '#approach' },
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
   { label: 'Contact', href: '#contact' }
 ] as const;
 
@@ -28,8 +30,10 @@ export const whatsappDisplay = /^230\d{8}$/.test(whatsappNumber)
 
 // Prefilled WhatsApp messages; the visitor can edit them before sending.
 export const whatsappMessages = {
-  general: 'Hi Nova! I’m interested in your services and would like to discuss a project.',
-  website: 'Hi Nova! I’m interested in a website for my business and would like to discuss a project.'
+  general: 'Hello ODAX. I would like to discuss a project for my business.',
+  website: 'Hello ODAX. I would like to discuss a website for my business.',
+  automation: 'Hello ODAX. I would like to discuss automating part of my business.',
+  ai: 'Hello ODAX. I would like to discuss an AI solution for my business.'
 } as const;
 
 export type WhatsAppIntent = keyof typeof whatsappMessages;

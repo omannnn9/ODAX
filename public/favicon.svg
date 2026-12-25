@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    .stem { fill: #0B0B0F; } .lit { fill: #7C3AED; }
-    @media (prefers-color-scheme: dark) { .stem { fill: #F8FAFC; } .lit { fill: #A855F7; } }
-  </style>
-  <rect class="stem" x="0" y="0" width="22" height="100"/>
-  <polygon class="lit" points="28,0 50,0 72,100 50,100"/>
-  <rect class="stem" x="78" y="0" width="22" height="100"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 172" width="366" height="172" role="img" aria-label="ODAX">
+  <rect width="366" height="172" rx="20" fill="#05152C" />
+  <g transform="translate(46 40) scale(0.75)" fill="#FFFFFF">
+    <path d="M0 0h56l-56 78V0Zm56 0v78H34l22-31V0Z" />
+    <path d="M62 0h56l-56 78V0Zm56 0v78H96l22-31V0Z" transform="translate(72 0)" />
+    <path d="M148 78V0h22v46l-22 32Zm22-16 22-31h12v47h22V0h-13l-43 62Zm-22-15 22-31h56l-11 16h-32l-7 15h-28Z" />
+    <path d="M238 78 272 30l-34-30h30l19 17L306 0h30l-34 30 34 48h-30l-19-17-19 17h-30Z" />
+  </g>
+  <g transform="translate(46 118)">
+    <rect x="0" y="0" width="58" height="6" rx="3" fill="#129AB0" />
+    <rect x="70" y="0" width="58" height="6" rx="3" fill="#129AB0" />
+    <rect x="140" y="0" width="58" height="6" rx="3" fill="#129AB0" />
+    <rect x="210" y="0" width="64" height="6" rx="3" fill="#D4A017" />
+  </g>
 </svg>

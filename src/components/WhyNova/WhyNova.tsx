@@ -1,38 +1,38 @@
-import ScrollReveal from '../reactbits/ScrollReveal/ScrollReveal';
-import AnimatedContent from '../reactbits/AnimatedContent/AnimatedContent';
-import NovaMark from '../brand/NovaMark';
+import AnimatedContent from '../../reactbits/AnimatedContent/AnimatedContent';
+import ScrollReveal from '../../reactbits/ScrollReveal/ScrollReveal';
+import OdaxGlyph from '../brand/OdaxMark';
 import './WhyNova.css';
 
 // Concrete working commitments rather than adjectives: each one is something a client can check.
 const PRINCIPLES = [
   {
+    title: 'Business problem first, tools second',
+    text: 'We start with what slows the business down, then choose the smallest solution that fixes it. Not every problem needs new software.'
+  },
+  {
+    title: 'Designed for phones and desktop',
+    text: 'Most customers will find you on a phone, so every page is designed for a small screen first and tested on both.'
+  },
+  {
     title: 'Plain language, not jargon',
-    text: 'We explain options and trade-offs in everyday terms, so you can make decisions without a technical background.'
+    text: 'We explain options and trade-offs in everyday terms, so you can decide without a technical background.'
   },
   {
-    title: 'Designed for phones first',
-    text: 'Many customers will find you on their phone, so every page is designed for a small screen before a large one.'
-  },
-  {
-    title: 'Built to make contact easy',
-    text: 'Every page points to a clear next step, such as a WhatsApp message, a call or a form, so interested customers know how to reach you.'
+    title: 'One partner for web, automation and AI',
+    text: 'Your site, your workflow and your tools come from the same place, so nothing has to be stitched together later.'
   },
   {
     title: 'You approve before we build',
-    text: 'You see and agree the structure and design before development starts.'
-  },
-  {
-    title: 'Fast, accessible and yours',
-    text: 'Pages that load quickly and work with keyboards and screen readers, handed over with what you need to manage them.'
+    text: 'You see and agree the structure and the design before development starts, and you own what we hand over.'
   }
 ];
 
 const WhyNova = () => (
-  <section id="why-nova" className="why" aria-labelledby="why-title" data-nav-theme="light">
+  <section id="about" className="why" aria-labelledby="why-title" data-nav-theme="light">
     <div className="container">
       <p className="why__eyebrow">
-        <NovaMark tone="light" className="why__mark" />
-        Why Nova
+        <OdaxGlyph className="why__mark" tone="light" />
+        Why ODAX
       </p>
 
       <div id="why-title">
@@ -44,19 +44,20 @@ const WhyNova = () => (
           enableBlur
           blurStrength={6}
           baseRotation={0}
-          highlightColor="#7C3AED"
+          highlightColor="#0B7285"
           containerClassName="why__statement"
           textClassName="why__statement-text display"
         >
-          A nova isn’t a new star. It’s one that has been building energy all along, until it becomes impossible to
-          miss.
+          ODAX is a serious technology partner for businesses, SMEs and organisations in Mauritius. We find what
+          slows the business down, move it into clear digital systems, remove repeated manual work, then deliver and
+          support it.
         </ScrollReveal>
       </div>
 
       <AnimatedContent distance={30} duration={1} className="why__intro">
         <p>
-          That is how we approach every project. We build your digital presence deliberately, part by part, so it does
-          its job: helping the right customers understand what you offer and get in touch.
+          That is what the name stands for: Optimize, Digitalize, Automate, Execute. We work in that order, so
+          technology answers a business need instead of adding one.
         </p>
       </AnimatedContent>
 
@@ -70,7 +71,7 @@ const WhyNova = () => (
       </AnimatedContent>
 
       <p className="why__signoff">
-        <span>From Mauritius,</span> <span className="why__signoff-accent">for everywhere.</span>
+        <span>Based in Mauritius,</span> <span className="why__signoff-accent">built for local businesses.</span>
       </p>
     </div>
   </section>

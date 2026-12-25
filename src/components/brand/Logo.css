@@ -1,0 +1,55 @@
+/*
+ * The ODAX wordmark, traced from the supplied logo artwork: a geometric slab alphabet with
+ * diagonal cuts on the O, D and A. Single colour by design — the pack allows no gradients,
+ * outlines or shadows on the mark. The four-step rule under it carries one step per letter.
+ */
+.odax-glyph {
+  --step-teal: var(--odax-teal);
+  --step-accent: var(--odax-gold);
+  display: inline-block;
+  line-height: 0;
+}
+
+.odax-glyph__word {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.odax-glyph__steps rect {
+  fill: var(--step-teal);
+}
+
+.odax-glyph__steps .odax-glyph__step-accent {
+  fill: var(--step-accent);
+}
+
+/* On light grounds the rule darkens to the deep teal so it keeps its contrast. */
+.odax-glyph--on-light .odax-glyph__steps rect {
+  fill: var(--odax-deep-teal);
+}
+
+.odax-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.odax-lockup__tagline {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.5em;
+  letter-spacing: 0.02em;
+  color: var(--odax-teal);
+}
+
+.odax-lockup--on-light .odax-lockup__tagline {
+  color: var(--odax-deep-teal);
+}
+
+/* The hero lockup sets the tagline over three lines, as in the brand pack. */
+.odax-lockup--flow .odax-lockup__tagline {
+  max-width: 12ch;
+  line-height: 1.4;
+}

@@ -1,60 +1,62 @@
 /*
- * Nova 2.0 design tokens.
- * Source of truth: "NOVA — Brand Identity System" (Identity 2.0), Color & Light and Logo System pages.
- * Do not introduce colours outside this file.
+ * ODAX design tokens.
+ * Source of truth: the ODAX Brand Design Pack (Brand guidelines 2026) — Colour,
+ * Typography, Graphic language and Logo pages. Do not introduce colours outside this file.
  */
 :root {
-  /* Core palette */
-  --nova-black: #0b0b0f; /* Deep Black: ground for ~70% of everything */
-  --nova-purple: #7c3aed; /* Nova Purple: primary actions, mark on light grounds */
-  --nova-electric: #a855f7; /* Electric Purple: lit diagonal on dark, focus, live data */
-  --nova-glow: #c084fc; /* Soft Glow: highlights, accent text on dark, top of glows */
-  --nova-white: #f8fafc; /* White: cool white that keeps purple crisp */
+  /* Core palette — the pack's seven colours, and nothing else */
+  --odax-navy: #05152c; /* Navy: primary ground, dark sections, text on light */
+  --odax-teal: #129ab0; /* Teal: secondary, graphics, the three steps of the four-step rule */
+  --odax-deep-teal: #0b7285; /* Deep teal: links and text on light grounds, focus ring */
+  --odax-gold: #d4a017; /* Gold: accent, the main action, the fourth step */
+  --odax-cloud: #f4f7fa; /* Cloud: background for light sections */
+  --odax-slate: #52627a; /* Slate: secondary text */
+  --odax-white: #ffffff;
 
-  /* Depth tones (derived from black and white only) */
-  --surface-1: #13131a; /* cards, sidebars */
-  --surface-2: #1c1c26; /* inputs, hover, menus */
-  --border: rgb(248 250 252 / 0.08);
-  --border-strong: rgb(248 250 252 / 0.16);
-  --text: var(--nova-white);
-  --text-secondary: rgb(248 250 252 / 0.64); /* 7.5:1 on black */
-  --text-tertiary: rgb(248 250 252 / 0.5);
-  --purple-wash: #ede9fe; /* light-mode selection only */
+  /* Depth tones (derived from navy only) */
+  --surface-1: #0a1f3d; /* cards on navy */
+  --surface-2: #0f2947; /* inputs, hover, menus */
+  --border: rgb(244 247 250 / 0.1);
+  --border-strong: rgb(244 247 250 / 0.2);
+  --text: var(--odax-white);
+  --text-secondary: rgb(244 247 250 / 0.72); /* 9.4:1 on navy */
+  --text-tertiary: rgb(244 247 250 / 0.55);
+  --teal-wash: #e3f4f7; /* selection on light grounds */
 
-  /* Light grounds (inverted sections) */
-  --ink: var(--nova-black);
-  --ink-secondary: rgb(11 11 15 / 0.68);
-  --ink-border: rgb(11 11 15 / 0.1);
+  /* Light grounds (Cloud sections) */
+  --ink: var(--odax-navy);
+  --ink-secondary: #52627a; /* Slate, per the pack */
+  --ink-border: rgb(5 21 44 / 0.12);
 
-  /* The only gradient: one hue, vertical, light from above */
-  --gradient-lit: linear-gradient(180deg, var(--nova-glow) 0%, var(--nova-electric) 45%, var(--nova-purple) 100%);
+  /* The one gradient: light settles from teal into deep teal, lit from above */
+  --gradient-lit: linear-gradient(180deg, var(--odax-teal) 0%, var(--odax-deep-teal) 100%);
 
   /* Light system */
   --light-horizon: radial-gradient(
     50% 60% at 50% 100%,
-    rgb(124 58 237 / 0.55) 0%,
-    rgb(124 58 237 / 0.18) 45%,
+    rgb(18 154 176 / 0.5) 0%,
+    rgb(18 154 176 / 0.16) 45%,
     transparent 100%
   );
-  --light-edge: linear-gradient(90deg, transparent, var(--nova-glow) 30%, var(--nova-glow) 70%, transparent);
-  --light-action: 0 0 0 4px rgb(168 85 247 / 0.28), 0 10px 30px -8px rgb(124 58 237 / 0.65);
+  --light-edge: linear-gradient(90deg, transparent, var(--odax-teal) 30%, var(--odax-teal) 70%, transparent);
+  --light-action: 0 0 0 4px rgb(18 154 176 / 0.3), 0 10px 30px -8px rgb(5 21 44 / 0.75);
 
-  /* Typography */
-  --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Hanken Grotesk Variable', 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --display-stretch: 112%; /* "Archivo SemiBold at width 112" */
-  --display-tracking: -0.03em; /* "−3 % tracking" */
+  /* Typography — Poppins is the primary and only brand family */
+  --font-display: 'Poppins', 'Poppins Variable', ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Poppins', 'Poppins Variable', ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'Poppins', 'Poppins Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display-stretch: 100%;
+  --display-tracking: -0.02em;
 
-  --text-xs: 0.75rem;
+  --text-xs: 0.75rem; /* 12px — labels */
   --text-sm: 0.875rem;
-  --text-base: 1rem;
+  --text-base: 1rem; /* 16/26 body */
   --text-md: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
   --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  --text-xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
-  --text-2xl: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);
-  --text-3xl: clamp(2.75rem, 1.4rem + 5.8vw, 7.25rem);
-  --text-hero: clamp(2.6rem, 0.4rem + 6.5vw, 6.5rem);
+  --text-xl: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); /* H2 32/40 */
+  --text-3xl: clamp(2.25rem, 1.4rem + 4.2vw, 5.5rem);
+  --text-hero: clamp(2.25rem, 0.6rem + 5.2vw, 3.5rem); /* H1 56/64 desktop, 36/44 mobile */
 
   /* Spacing (4px base) */
   --space-1: 0.25rem;
@@ -67,13 +69,13 @@
   --space-8: 4rem;
   --space-9: 6rem;
   --section-y: clamp(6rem, 4rem + 9vw, 12rem);
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
-  --container: 82rem;
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
+  --container: 70rem; /* 1120 px grid */
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.5rem;
-  --radius-pill: 999px;
+  --radius-sm: 0.375rem; /* 6 px — buttons, fields, small shapes */
+  --radius-md: 0.625rem; /* 10 px — cards and panels */
+  --radius-lg: 0.625rem; /* the pack allows 6–10 px corners, never pills */
+  --radius-pill: 0.625rem;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

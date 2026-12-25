@@ -1,5 +1,5 @@
 .btn {
-  --btn-h: 3.25rem;
+  --btn-h: 3rem; /* 48 px, per the website guidelines */
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -7,11 +7,11 @@
   gap: var(--space-3);
   min-height: var(--btn-h);
   padding: 0 1.5rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm); /* 6 px */
   font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-size: 0.9375rem; /* button 15 px */
+  font-weight: 500;
+  letter-spacing: 0;
   line-height: 1;
   white-space: nowrap;
   isolation: isolate;
@@ -46,37 +46,53 @@
   margin-right: -0.125rem;
 }
 
-/* Primary: the one lit action. White on Nova Purple = 5.5:1. */
+/* Primary: gold with navy text — the pack's main action. 6.6:1. */
 .btn--primary {
-  background: var(--nova-purple);
-  color: var(--nova-white);
-  box-shadow: inset 0 1px 0 rgb(192 132 252 / 0.55);
+  background: var(--odax-gold);
+  color: var(--odax-navy);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
 .btn--primary:hover,
 .btn--primary:focus-visible {
+  background: color-mix(in srgb, var(--odax-gold) 88%, #ffffff);
   box-shadow:
-    inset 0 1px 0 rgb(192 132 252 / 0.7),
-    var(--light-action);
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 0 0 4px rgb(212 160 23 / 0.24),
+    0 10px 30px -10px rgb(212 160 23 / 0.5);
 }
 
 .btn--primary:active {
-  background: color-mix(in srgb, var(--nova-purple) 88%, var(--nova-black));
+  background: color-mix(in srgb, var(--odax-gold) 86%, var(--odax-navy));
 }
 
-.btn--light {
-  background: var(--nova-white);
-  color: var(--nova-black);
+/* Secondary: navy with white text, for use on light grounds */
+.btn--secondary {
+  background: var(--odax-navy);
+  color: var(--odax-white);
 }
 
-.btn--light:hover {
-  background: color-mix(in srgb, var(--nova-white) 86%, var(--nova-glow));
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  background: color-mix(in srgb, var(--odax-navy) 88%, var(--odax-teal));
+}
+
+/* On navy grounds the secondary action is an outline, so the gold stays the only lit control */
+.btn--outline {
+  border: 1px solid var(--border-strong);
+  color: var(--odax-white);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  border-color: var(--odax-teal);
+  background: rgb(18 154 176 / 0.12);
 }
 
 .btn--lg {
-  --btn-h: 3.75rem;
+  --btn-h: 3.5rem;
   padding: 0 2rem;
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 
 .btn--sm {
@@ -96,8 +112,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 600;
-  color: var(--nova-white);
+  font-weight: 500;
+  color: var(--odax-white);
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   padding-bottom: 2px;
   transition:
@@ -108,7 +124,7 @@
 .text-link:hover,
 .text-link:focus-visible {
   background-size: 100% 1px;
-  color: var(--nova-glow);
+  color: var(--odax-teal);
 }
 
 .text-link .btn__icon {

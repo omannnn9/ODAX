@@ -13,16 +13,19 @@ function seo(siteUrl: string, whatsappRaw: string): Plugin {
   const origin = siteUrl.replace(/\/+$/, '');
   const whatsapp = whatsappRaw.replace(/\D/g, '');
   return {
-    name: 'nova-seo',
+    name: 'odax-seo',
     apply: 'build',
     transformIndexHtml(html) {
       if (!origin) return html;
       const organization = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'Nova',
+        name: 'ODAX',
+        slogan: 'Optimize. Digitalize. Automate. Execute.',
         url: `${origin}/`,
         logo: `${origin}/icon-512.png`,
+        email: 'odax.mauritius@gmail.com',
+        address: { '@type': 'PostalAddress', addressCountry: 'MU' },
         ...(whatsapp && {
           contactPoint: { '@type': 'ContactPoint', telephone: `+${whatsapp}`, contactType: 'customer service' }
         })

@@ -37,7 +37,7 @@
 .hero__stage {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: end;
   gap: var(--space-7);
 }
@@ -50,7 +50,7 @@
 
 .hero__title {
   font-size: var(--text-hero);
-  line-height: 0.95;
+  line-height: 1.04;
 }
 
 .hero__line {
@@ -70,7 +70,7 @@
 }
 
 .hero__line--lit {
-  color: var(--nova-glow);
+  color: var(--odax-gold);
 }
 
 .hero__support {
@@ -114,32 +114,32 @@
 .hero-mark {
   position: relative;
   justify-self: end;
-  width: min(100%, 31rem);
+  width: min(100%, 30rem);
   perspective: 1400px;
 }
 
-/* The light source: pooled at the mark's base, rising from the horizon (Nova Purple, 55%). */
+/* The light source: pooled at the mark's base, rising from the horizon (teal, as the pack allows
+   graphics only in navy, teal and gold). */
 .hero-mark::before {
   content: '';
   position: absolute;
   left: 50%;
   bottom: 0;
   z-index: -1;
-  width: 280%;
+  width: 260%;
   height: 120%;
   transform: translateX(-50%);
-  /* Centred on the horizon and only above it: the line is where light meets the ground. */
   background: radial-gradient(
     50% 100% at 50% 100%,
-    rgb(124 58 237 / 0.55),
-    rgb(124 58 237 / 0.16) 48%,
+    rgb(18 154 176 / 0.42),
+    rgb(18 154 176 / 0.12) 48%,
     transparent 78%
   );
   pointer-events: none;
   animation: hero-fade-in 2.6s var(--ease-out) both;
 }
 
-/* Clips only below the horizon, so the stems can rise out of it while the glow spreads above. */
+/* Clips only below the horizon, so the letters can rise out of it while the glow spreads above. */
 .hero-mark__frame {
   clip-path: inset(-60% -60% 0 -60%);
 }
@@ -156,7 +156,7 @@
   overflow: visible;
 }
 
-/* Annotations below the horizon, centred under each part (viewBox x: -24 → 124). */
+/* Annotations below the horizon, centred under each letter (viewBox x: 0 → 366). */
 .hero-mark__labels {
   position: absolute;
   top: 100%;
@@ -169,8 +169,8 @@
   position: absolute;
   top: 1.15rem;
   transform: translateX(-50%);
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-tertiary);
@@ -179,16 +179,20 @@
 }
 
 .hero-mark__label:nth-child(1) {
-  left: calc(35 / 148 * 100%);
+  left: calc(28 / 366 * 100%);
 }
 
 .hero-mark__label:nth-child(2) {
-  left: 50%;
-  color: var(--nova-glow);
+  left: calc(118 / 366 * 100%);
 }
 
 .hero-mark__label:nth-child(3) {
-  left: calc(113 / 148 * 100%);
+  left: calc(211 / 366 * 100%);
+}
+
+.hero-mark__label:nth-child(4) {
+  left: calc(316 / 366 * 100%);
+  color: var(--odax-gold);
 }
 
 /* ---------- Ground strip ---------- */
@@ -211,9 +215,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(248 250 252 / 0.14) 20%,
-    var(--nova-glow) 74%,
-    rgb(248 250 252 / 0.14) 94%,
+    rgb(244 247 250 / 0.16) 20%,
+    var(--odax-teal) 74%,
+    rgb(244 247 250 / 0.16) 94%,
     transparent
   );
   transform-origin: 74% 50%;
@@ -242,17 +246,17 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-/* Each service is marked with the brand's 12.4° stroke. */
+/* Each service is marked with a short step of the four-step rule. */
 .hero__index a::before {
   content: '';
-  width: 2px;
-  height: 0.8em;
-  background: var(--nova-electric);
-  transform: skewX(12.4deg);
+  width: 0.75rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--odax-teal);
 }
 
 .hero__index a:hover {
-  color: var(--nova-white);
+  color: var(--odax-white);
 }
 
 /* ---------- Responsive ---------- */
@@ -285,20 +289,16 @@
     padding-bottom: var(--space-7);
   }
 
-  .hero__title {
-    font-size: clamp(2.35rem, 11.6vw, 4.25rem);
-  }
-
   .hero__actions {
     gap: var(--space-4) var(--space-6);
   }
 
   .hero-mark {
-    width: min(62vw, 17rem);
+    width: min(72vw, 19rem);
   }
 
   .hero-mark::before {
-    width: 360%;
+    width: 340%;
   }
 
   .hero__particles {

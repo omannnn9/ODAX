@@ -1,7 +1,7 @@
 import { navLinks, site, whatsappDisplay } from '../../config/site';
 import { hasWhatsApp } from '../../lib/whatsapp';
-import NovaLogo from '../brand/NovaLogo';
 import ContactLink from '../ui/ContactLink';
+import { OdaxWord } from '../brand/OdaxMark';
 import './Footer.css';
 
 const YEAR = new Date().getFullYear();
@@ -11,10 +11,10 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer__inner container">
         <div className="footer__brand">
-          <NovaLogo />
+          <OdaxWord className="footer__logo" />
           <p className="footer__tagline">{site.tagline}</p>
           <p className="footer__about">
-            Websites, web applications and automation for businesses, from {site.location}.
+            Websites, automation and AI solutions for businesses in {site.location}.
           </p>
         </div>
 
@@ -32,7 +32,7 @@ const Footer = () => {
         </nav>
 
         <div className="footer__col">
-          <h2 className="footer__heading">Get in touch</h2>
+          <h2 className="footer__heading">Contact</h2>
           <ul>
             <li>
               {hasWhatsApp ? (
@@ -44,6 +44,11 @@ const Footer = () => {
                   Start a conversation
                 </a>
               )}
+            </li>
+            <li>
+              <a href={`mailto:${site.email}`} className="footer__link footer__email">
+                {site.email}
+              </a>
             </li>
             <li className="footer__muted">Based in {site.location}</li>
           </ul>
@@ -60,7 +65,7 @@ const Footer = () => {
       </div>
 
       <div className="footer__wordmark" aria-hidden="true">
-        nova
+        <OdaxWord className="footer__wordmark-svg" />
       </div>
     </footer>
   );
